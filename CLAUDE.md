@@ -63,7 +63,7 @@ dotnet build src/NetCoreMQTTExampleJsonConfigHashedPasswords.sln
 dotnet test src/NetCoreMQTTExampleJsonConfigHashedPasswords.sln
 ```
 
-- Single target framework `net10.0` in all three projects, no multi-targeting, no
+- Single target framework `net11.0` in all three projects, no multi-targeting, no
   `RuntimeIdentifiers`. Nothing in the code is Windows specific.
 - All build properties live directly in the three `.csproj` files and are duplicated there. There is
   **no** `Directory.Build.props` in this repository.
@@ -89,7 +89,7 @@ dotnet test src/NetCoreMQTTExampleJsonConfigHashedPasswords.sln
 - Beyond the tests, a behaviour change in `Program.cs` is only proven by a real client against a
   running broker. Build `Debug` (that is the configuration with the unencrypted endpoint), start the
   executable, connect with an MQTT client on port 1883 and read
-  `bin/Debug/net10.0/log/NetCoreMQTTExampleJsonConfigHashedPasswords_<date>.txt`. The log is the only
+  `bin/Debug/net11.0/log/NetCoreMQTTExampleJsonConfigHashedPasswords_<date>.txt`. The log is the only
   place that tells the truth about subscription and publish decisions, see the quirk about the
   acknowledgement codes below.
 
